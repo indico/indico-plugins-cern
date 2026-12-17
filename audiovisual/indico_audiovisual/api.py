@@ -28,7 +28,6 @@ from indico.util.marshmallow import not_empty
 from indico.web.args import use_kwargs
 from indico.web.flask.util import url_for
 from indico.web.http_api import HTTPAPIHook
-from indico.web.http_api.responses import HTTPAPIError
 from indico.web.http_api.util import get_query_parameter
 from indico.web.rh import RHProtected
 
@@ -141,30 +140,6 @@ class RHCreateLink(RHProtected):
         db.session.flush()
         signals.attachments.attachment_created.send(attachment, user=session.user)
         return jsonify(status='created'), 201
-
-
-class RecordingLinkAPI(HTTPAPIHook):
-    PREFIX = 'api'
-    TYPES = ('create_cds_link',)
-    RE = ''
-    GUEST_ALLOWED = False
-    VALID_FORMATS = ('json',)
-    COMMIT = True
-    HTTP_POST = True
-
-    def _has_access(self, user):
-        return AVRequest.can_be_managed(user)
-
-    def _getParams(self):
-        super()._getParams()
-        self._indico_id = get_query_parameter(self._queryParams, ['iid', 'indicoID'])
-        self._cds_id = get_query_parameter(self._queryParams, ['cid', 'cdsID'])
-
-    def api_create_cds_link(self, user):
-        if not self._indico_id or not self._cds_id:
-            raise HTTPAPIError('A required argument is missing.', 400)
-        success = create_link(self._indico_id, self._cds_id, user)
-        return {'success': success}
 
 
 class AVExportHook(HTTPAPIHook):

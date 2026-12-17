@@ -28,7 +28,7 @@ from indico.web.http_api import HTTPAPIHook
 from indico.web.menu import TopMenuItem
 
 from indico_audiovisual import _
-from indico_audiovisual.api import AVExportHook, RecordingLinkAPI
+from indico_audiovisual.api import AVExportHook
 from indico_audiovisual.blueprint import blueprint
 from indico_audiovisual.compat import compat_blueprint
 from indico_audiovisual.definition import AVRequest, SpeakerReleaseAgreement, TalkPlaceholder
@@ -122,7 +122,6 @@ class AVRequestsPlugin(IndicoPlugin):
         self.template_hook('event-header', self._inject_event_header)
         self.template_hook('conference-header-subtitle', self._inject_conference_header_subtitle)
         HTTPAPIHook.register(AVExportHook)
-        HTTPAPIHook.register(RecordingLinkAPI)
 
     def get_blueprints(self):
         yield blueprint
