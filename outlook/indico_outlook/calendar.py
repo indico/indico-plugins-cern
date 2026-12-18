@@ -245,7 +245,7 @@ def _get_status(user, event, settings):
         if override['type'] == 'category' and override['id'] == event.category_id:
             # we don't keep going for a specific category id match
             return override['status']
-        elif override['type'] == 'category_tree' and override['id'] in event.category_chain:
+        elif override['type'] == 'category_tree' and not event.is_unlisted and override['id'] in event.category_chain:
             # for category tree matches we keep going in case there's a specific match later.
             # we don't try to see which one is more specific because that'd be overkill!
             status = override['status']
@@ -260,7 +260,7 @@ def _get_reminder(user, event, settings):
         if override['type'] == 'category' and override['id'] == event.category_id:
             # we don't keep going for a specific category id match
             return override.get('reminder', reminder), override.get('reminder_minutes', reminder_minutes)
-        elif override['type'] == 'category_tree' and override['id'] in event.category_chain:
+        elif override['type'] == 'category_tree' and not event.is_unlisted and override['id'] in event.category_chain:
             # for category tree matches we keep going in case there's a specific match later.
             # we don't try to see which one is more specific becauase that'd be overkill!
             reminder = override.get('reminder', reminder)
